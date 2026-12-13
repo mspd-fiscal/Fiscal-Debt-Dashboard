@@ -883,7 +883,10 @@ exports.init = init;
                 const password = document.getElementById("staticrypt-password").value,
                     isRememberChecked = document.getElementById("staticrypt-remember").checked;
 
-                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
+                // remember on every login so the other pages of this site open without asking again:
+                // 30 days when ticked, otherwise 12 hours (one working day)
+                staticryptConfig.rememberDurationInDays = isRememberChecked ? 30 : 0.5;
+                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, true);
 
                 if (!isSuccessful) {
                     alert(templateError);
